@@ -18,6 +18,7 @@ import { getOpenings, getPublicEntities } from "../services/api";
 import { resolveEntity } from "../entities";
 import { captureAttribution } from "../attribution";
 import { readBranchFilter, filterByBranch } from "../branchFilter";
+import { readCurriculumFilter, filterByCurriculum } from "../curriculumFilter";
 
 const Home = () => {
   // /dps and /pgos render an entity-specific landing page; / shows everything
@@ -90,7 +91,12 @@ const Home = () => {
   const entityOpenings = entity
     ? openings.filter((o) => o.school_group === entity.code)
     : openings;
-  const visibleOpenings = filterByBranch(entityOpenings, branchFilter);
+  // ?curriculum=CBSE / CIE narrows the same way, and combines with ?branch=
+  const curriculumFilter = readCurriculumFilter(searchParams);
+  const visibleOpenings = filterByCurriculum(
+    filterByBranch(entityOpenings, branchFilter),
+    curriculumFilter
+  );
 
   return (
     <main className="text-gray-800">

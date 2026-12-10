@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import Toaster from "./Toaster";
 import { readBranchFilter, matchesBranch } from "../branchFilter";
+import { readCurriculumFilter } from "../curriculumFilter";
 const JOBS_PER_PAGE = 6;
 
 // Compact page list: 1 … around current … last
@@ -106,6 +107,9 @@ const JobOpenings = ({ openings = [], onApply, entity }) => {
   // works too). Read through the shared helper: the application form narrows
   // its position list by the same rule, and the two must not drift apart.
   const branchFilter = readBranchFilter(searchParams);
+  // The openings arrive already narrowed to it (see Home.js); read here only
+  // so the heading can say which curriculum the page is showing
+  const curriculumFilter = readCurriculumFilter(searchParams).toUpperCase();
 
   useEffect(() => {
     const positionFromURL = searchParams.get("position");
@@ -194,7 +198,7 @@ const JobOpenings = ({ openings = [], onApply, entity }) => {
                 dismissible chip that used to sit below this line let a candidate
                 clear the filter in one click and apply to a different branch. */}
             <p className="text-gray-500 text-sm sm:text-base">
-              {filteredJobs.length} open position{filteredJobs.length !== 1 ? 's' : ''}{' '}
+              {filteredJobs.length} open {curriculumFilter ? `${curriculumFilter} ` : ''}position{filteredJobs.length !== 1 ? 's' : ''}{' '}
               {branchFilter ? 'at ' : 'across '}
               {branchFilter
                 ? branchLabel
