@@ -227,7 +227,7 @@ sequenceDiagram
   A-->>B: {success:true}
 ```
 
-Front-end details: `Home.js` captures first-touch attribution into `sessionStorage` on load; `HeroApplicationForm` fetches a form token when it opens, renders the hidden `company_website` honeypot, shows step 2 (referral) only when the applicant opts in, renders Turnstile only when `REACT_APP_TURNSTILE_SITE_KEY` is set, and posts `multipart/form-data`. Entity landing pages `/dps` and `/pgos` filter the openings to one entity; `?branch=` and `?position=` pre-filter the job list.
+Front-end details: `Home.js` captures first-touch attribution into `sessionStorage` on load; `HeroApplicationForm` fetches a form token when it opens, renders the hidden `company_website` honeypot, shows step 2 (referral) only when the applicant opts in, renders Turnstile only when `REACT_APP_TURNSTILE_SITE_KEY` is set, and posts `multipart/form-data`. Entity landing pages `/dps` and `/pgos` filter the openings to one entity; `?branch=`, `?curriculum=` (CBSE / CIE) and `?position=` pre-filter the job list; branch and curriculum also narrow the application form's position list.
 
 Server details: every validation failure is returned at once in the `{ success, error, errors:[{field, code, message}] }` shape partners integrate against. `sandbox=true` runs every check and writes nothing. A stored resume is deleted again if the insert fails. A keyed submission is stamped with the key's name in `submitted_via` and, when it carries no campaign tags, that name becomes its `source`.
 
